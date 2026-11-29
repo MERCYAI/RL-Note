@@ -45,7 +45,7 @@ if(!Array.isArray(completed))completed=[];
 if(!answers || typeof answers !== 'object' || Array.isArray(answers))answers={};
 const main=$('#main');
 function math(value,display=true){try{return window.katex.renderToString(value,{displayMode:display,throwOnError:false,strict:'ignore',trust:false})}catch{return `<code>${esc(value)}</code>`}}
-function rich(value){return esc(value).replace(/\$([^$\n]+)\$/g,(_,m)=>math(m.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&'),false)).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+function rich(value){return String(value??'').split(/(\$[^$\n]+\$)/g).map(part=>part.startsWith('$')&&part.endsWith('$')?math(part.slice(1,-1),false):esc(part).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')).join('')}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),2600)}
 function renderNav(path){
   $('#primary-nav').innerHTML=primary.map(([url,name,label])=>`<a class="nav-item ${path===url || (url!=='/'&&path.startsWith(url))?'active':''}" href="#${url}" ${path===url?'aria-current="page"':''}>${icon(name)}${label}</a>`).join('');
