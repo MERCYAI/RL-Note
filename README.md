@@ -1,6 +1,6 @@
 # RL Notes · 强化学习可视化笔记
 
-基于 MERCYAI 的王树森 DRL 课程学习笔记，按知识依赖重新组织的中文学习网站。
+这是个人学习强化学习的笔记，以可视化网站的形式整理概念、算法与交互实验。
 
 **在线阅读：[mercyai.github.io/RL-Note](https://mercyai.github.io/RL-Note/)**
 
@@ -17,7 +17,7 @@
 7. 连续控制、DPG / DDPG、TD3 与 SAC
 8. MCTS、AlphaGo 与多智能体 CTDE
 
-GAE、PPO、TD3、SAC 等新增内容标为“延伸阅读”。来源见网站参考页与 `data/content.json`。教学实验是可复现的小规模计算，不是模型训练效果或算法性能排名。
+GAE、PPO、TD3、SAC 等内容标为“延伸阅读”。教学实验是可复现的小规模计算，不是模型训练效果或算法性能排名。
 
 ## 本地运行
 
@@ -46,8 +46,6 @@ node --test tests/*.test.js
 
 GitHub Pages 使用 GitHub Actions。推送到 `main` 后，工作流先验证数值与内容，再将网站目录发布到 Pages。仓库 Settings → Pages 的 Source 应设为 GitHub Actions。
 
-## 来源与许可
+## 第三方许可
 
-课程：[王树森 Deep Reinforcement Learning](https://github.com/wangshusen/DRL)。本网站是个人学习笔记的独立整理，不是课程官方站点。网站正文说明了必要条件与符号约定。
-
-第三方库使用其原始许可证：KaTeX 0.16.22（MIT）；许可证保留在 `assets/vendor/`。本仓库未另行授予课程资料或第三方论文的版权许可。
+第三方库使用其原始许可证：KaTeX 0.16.22（MIT）；许可证保留在 `assets/vendor/`。
