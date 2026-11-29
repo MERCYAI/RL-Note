@@ -1,0 +1,1248 @@
+{
+  "meta": {
+    "title": "RL Lab · 强化学习可视化笔记",
+    "language": "zh-CN",
+    "author": "MERCYAI",
+    "updated": "2026-11-29",
+    "description": "以两份王树森 DRL 学习笔记为主线，按概念依赖重组；GAE、PPO、TD3、SAC 为有来源的拓展。",
+    "notation": "r_t 是执行 a_t 后的奖励；U_t 是从 t 开始的折扣回报；δ=target−estimate；d_t 仅表示真正终止；公式中的采样分布和停止梯度以小节说明为准。",
+    "noteFiles": [
+      {
+        "id": "course",
+        "title": "课程顺序版",
+        "file": "王树森_深度强化学习DRL_视频学习笔记.md"
+      },
+      {
+        "id": "topic",
+        "title": "主题整合版",
+        "file": "王树森_DRL_主题归纳整合版.md"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "course",
+      "title": "王树森 · Deep Reinforcement Learning 课程资料",
+      "url": "https://github.com/wangshusen/DRL",
+      "type": "课程",
+      "description": "原笔记的课程来源；课程幻灯片和中文讲义。",
+      "note": "原笔记的课程来源；课程幻灯片和中文讲义。"
+    },
+    {
+      "id": "sutton",
+      "title": "Sutton & Barto · Reinforcement Learning: An Introduction",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "type": "教材",
+      "description": "第二版，2018；基础建模、TD、Sarsa、Q-learning 和策略梯度的系统阅读。",
+      "note": "第二版，2018；基础建模、TD、Sarsa、Q-learning 和策略梯度的系统阅读。"
+    },
+    {
+      "id": "dqn-paper",
+      "title": "Mnih et al. · Human-level control through deep reinforcement learning",
+      "url": "https://www.nature.com/articles/nature14236",
+      "type": "论文",
+      "description": "DQN，Nature 2015；经验回放与目标网络属于标准方法。",
+      "note": "DQN，Nature 2015；经验回放与目标网络属于标准方法。"
+    },
+    {
+      "id": "double",
+      "title": "van Hasselt et al. · Deep Reinforcement Learning with Double Q-learning",
+      "url": "https://arxiv.org/abs/1509.06461",
+      "type": "论文",
+      "description": "Double DQN；分离动作选择与价值评估。",
+      "note": "Double DQN；分离动作选择与价值评估。"
+    },
+    {
+      "id": "per",
+      "title": "Schaul et al. · Prioritized Experience Replay",
+      "url": "https://arxiv.org/abs/1511.05952",
+      "type": "论文",
+      "description": "按 TD 误差优先采样并用重要性权重校正。",
+      "note": "按 TD 误差优先采样并用重要性权重校正。"
+    },
+    {
+      "id": "dueling",
+      "title": "Wang et al. · Dueling Network Architectures",
+      "url": "https://arxiv.org/abs/1511.06581",
+      "type": "论文",
+      "description": "价值分支、优势分支与聚合方式。",
+      "note": "价值分支、优势分支与聚合方式。"
+    },
+    {
+      "id": "trpo",
+      "title": "Schulman et al. · Trust Region Policy Optimization",
+      "url": "https://arxiv.org/abs/1502.05477",
+      "type": "论文",
+      "description": "用替代目标和 KL 约束限制策略更新。",
+      "note": "用替代目标和 KL 约束限制策略更新。"
+    },
+    {
+      "id": "gae",
+      "title": "Schulman et al. · Generalized Advantage Estimation",
+      "url": "https://arxiv.org/abs/1506.02438",
+      "type": "论文",
+      "description": "通过指数加权 TD 残差估计优势。",
+      "note": "通过指数加权 TD 残差估计优势。"
+    },
+    {
+      "id": "ppo",
+      "title": "Schulman et al. · Proximal Policy Optimization Algorithms",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "type": "论文",
+      "description": "PPO 的原始论文；本网站讲解 PPO-Clip。",
+      "note": "PPO 的原始论文；本网站讲解 PPO-Clip。"
+    },
+    {
+      "id": "ppo-doc",
+      "title": "OpenAI Spinning Up · PPO",
+      "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+      "type": "官方教程",
+      "description": "PPO clipping 的分段直觉及其并非硬约束的说明。",
+      "note": "PPO clipping 的分段直觉及其并非硬约束的说明。"
+    },
+    {
+      "id": "dpg",
+      "title": "Silver et al. · Deterministic Policy Gradient Algorithms",
+      "url": "https://proceedings.mlr.press/v32/silver14.html",
+      "type": "论文",
+      "description": "DPG 定理和基于确定性策略梯度的连续控制。",
+      "note": "DPG 定理和基于确定性策略梯度的连续控制。"
+    },
+    {
+      "id": "ddpg",
+      "title": "Lillicrap et al. · Continuous control with deep reinforcement learning",
+      "url": "https://arxiv.org/abs/1509.02971",
+      "type": "论文",
+      "description": "DDPG：深度 Actor-Critic、回放与目标网络。",
+      "note": "DDPG：深度 Actor-Critic、回放与目标网络。"
+    },
+    {
+      "id": "td3",
+      "title": "Fujimoto et al. · Addressing Function Approximation Error in Actor-Critic Methods",
+      "url": "https://arxiv.org/abs/1802.09477",
+      "type": "论文",
+      "description": "TD3：双 Q、延迟策略更新和目标策略平滑。",
+      "note": "TD3：双 Q、延迟策略更新和目标策略平滑。"
+    },
+    {
+      "id": "td3-doc",
+      "title": "OpenAI Spinning Up · TD3",
+      "url": "https://spinningup.openai.com/en/latest/algorithms/td3.html",
+      "type": "官方教程",
+      "description": "TD3 的具体目标、动作噪声与训练流程。",
+      "note": "TD3 的具体目标、动作噪声与训练流程。"
+    },
+    {
+      "id": "sac",
+      "title": "Haarnoja et al. · Soft Actor-Critic",
+      "url": "https://arxiv.org/abs/1801.01290",
+      "type": "论文",
+      "description": "最大熵、off-policy、随机 Actor 的结合。",
+      "note": "最大熵、off-policy、随机 Actor 的结合。"
+    },
+    {
+      "id": "sac-doc",
+      "title": "OpenAI Spinning Up · SAC",
+      "url": "https://spinningup.openai.com/en/latest/algorithms/sac.html",
+      "type": "官方教程",
+      "description": "不带独立 V 网络的常用 SAC 变体和熵正则目标。",
+      "note": "不带独立 V 网络的常用 SAC 变体和熵正则目标。"
+    },
+    {
+      "id": "alphago",
+      "title": "Silver et al. · Mastering the game of Go with deep neural networks and tree search",
+      "url": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf",
+      "type": "论文",
+      "description": "AlphaGo，Nature 2016；策略、价值、rollout 与搜索。",
+      "note": "AlphaGo，Nature 2016；策略、价值、rollout 与搜索。"
+    },
+    {
+      "id": "alphazero",
+      "title": "Google DeepMind · AlphaGo Zero: Starting from scratch",
+      "url": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
+      "type": "作者解读",
+      "description": "自我对弈、统一策略价值网络与搜索的闭环。",
+      "note": "自我对弈、统一策略价值网络与搜索的闭环。"
+    },
+    {
+      "id": "maddpg",
+      "title": "Lowe et al. · Multi-Agent Actor-Critic",
+      "url": "https://arxiv.org/abs/1706.02275",
+      "type": "论文",
+      "description": "中心化 Critic 与去中心化 Actor 的代表方法。",
+      "note": "中心化 Critic 与去中心化 Actor 的代表方法。"
+    },
+    {
+      "id": "time-limit",
+      "title": "Gymnasium · Handling Time Limits",
+      "url": "https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/",
+      "type": "官方文档",
+      "description": "区分任务终止 termination 与外部截断 truncation。",
+      "note": "区分任务终止 termination 与外部截断 truncation。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "foundations",
+      "title": "从交互开始",
+      "subtitle": "状态 · 策略 · 长期回报",
+      "level": "入门",
+      "summary": "先把问题说清楚：谁在做决定，什么算奖励，怎样评价未来。",
+      "experiment": "return",
+      "sections": [
+        {
+          "id": "interaction",
+          "title": "智能体如何与世界交互",
+          "intuition": "观察、行动、得到反馈，再做下一次决定。学习的数据就是在这个循环里产生的。",
+          "formula": "s_t \\xrightarrow{a_t\\sim\\pi(\\cdot\\mid s_t)} (r_t,s_{t+1})",
+          "explanation": [
+            "智能体 Agent 根据状态 s_t 选动作 a_t，环境 Environment 返回即时奖励 r_t 和下一状态 s_{t+1}。网站沿用你的笔记：r_t 是执行 a_t 后得到的奖励；有些教材把同一奖励记为 r_{t+1}。",
+            "MDP 的状态应包含预测下一步所需的信息。相机图像或局部传感器读数只是观测，不一定满足马尔可夫性；部分可观测问题可能需要历史或记忆。",
+            "模型 p(s′|s,a) 描述转移规律；model-free 方法可直接从交互样本学价值或策略，不必先学出完整转移模型。"
+          ],
+          "pitfall": "奖励是任务定义的反馈，不是一个现成的“正确动作”标签。奖励设计不准确时，回报高也可能偏离设计者的真实意图。",
+          "noteRefs": [
+            "主题整合版 §1.1–1.3",
+            "课程顺序版 §1.2–1.4"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "probability",
+          "title": "随机策略与概率直觉",
+          "intuition": "同一个状态不一定总选同一个动作；一次结果也不能代表长期平均。",
+          "formula": "\\sum_a\\pi(a\\mid s)=1,\\qquad \\mathbb E[f(A)\\mid s]=\\sum_a\\pi(a\\mid s)f(a)",
+          "explanation": [
+            "离散策略给每个动作分配概率。例如左、右概率为 0.3、0.7，不代表每十次必定恰好选三次左，而是长期频率趋向相应比例。",
+            "确定策略 a=μ(s) 直接输出动作；随机策略 a∼π(·|s) 从分布采样。动作采样和环境转移都可能带来随机性。",
+            "连续动作使用概率密度：区间上的积分才是概率，某个点的密度可以大于 1。离散 softmax 输出则是总和为 1 的概率质量。"
+          ],
+          "pitfall": "确定策略与随机策略是表达方式；on-policy 与 off-policy 是数据策略和学习目标的关系。这两组分类相互独立。",
+          "noteRefs": [
+            "主题整合版 §1.3",
+            "课程顺序版 §1.1–1.3"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "return",
+          "title": "奖励与回报：把未来折算到现在",
+          "intuition": "一步拿到多少叫奖励；从现在开始总共能拿到多少叫回报。",
+          "formula": "U_t=\\sum_{k=0}^{T-t-1}\\gamma^k r_{t+k}=r_t+\\gamma U_{t+1}",
+          "explanation": [
+            "U_t 是一条具体轨迹的折扣回报，γ 是折扣因子。若奖励依次为 1、1、5，γ=0.9，则 U_0=1+0.9+0.81×5=5.95。",
+            "γ 小时更偏向近期反馈；γ 接近 1 时远期奖励权重较大。把 γ 调大不会自动解决稀疏奖励或探索困难。",
+            "有限回合可取 γ=1；无限时域下，奖励有界且 γ<1 才能由几何级数保证折扣和有界。这里有限回合终点记为 T，最后一次奖励是 r_{T−1}。"
+          ],
+          "pitfall": "折扣首先是任务目标的建模选择，并不意味着未来奖励在物理上必然更不确定；γ=1 也不保证无限回报收敛。",
+          "noteRefs": [
+            "主题整合版 §1.4",
+            "课程顺序版 §1.5–1.6"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "value-advantage",
+          "title": "V、Q、A：三个评价角度",
+          "intuition": "V 评状态，Q 评这个状态下的某个动作，A 比较该动作与当前策略平均表现的差距。",
+          "formula": "V^\\pi(s)=\\sum_a\\pi(a\\mid s)Q^\\pi(s,a),\\qquad A^\\pi(s,a)=Q^\\pi(s,a)-V^\\pi(s)",
+          "explanation": [
+            "V^π(s)=E_π[U_t|S_t=s]，Q^π(s,a)=E_π[U_t|S_t=s,A_t=a]。Q 的第一步动作固定为 a，之后按 π 行动。",
+            "若两个动作 Q 为 2 和 6，策略概率均为 0.5，则 V=4，优势分别为 −2 和 +2。优势说明“比常态更好多少”，而非任务的绝对得分。",
+            "价值函数带上 π 很重要：同一个状态，之后由不同策略控制，未来回报也可能不同。最优价值 Q* 则取所有策略中的最优结果。"
+          ],
+          "pitfall": "真正的 A^π 在策略 π 加权下均值为零；它不等于任意神经网络优势分支的原始输出。",
+          "noteRefs": [
+            "主题整合版 §1.5",
+            "课程顺序版 §1.7–1.8",
+            "课程顺序版 §11.1"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        }
+      ]
+    },
+    {
+      "id": "estimation",
+      "title": "学会评价未来",
+      "subtitle": "Bellman · Monte Carlo · TD",
+      "level": "基础",
+      "summary": "从完整回报，到一步采样加未来估计，理解几乎所有 RL 更新背后的目标。",
+      "experiment": "td",
+      "sections": [
+        {
+          "id": "bellman",
+          "title": "Bellman：把长期问题拆成一步",
+          "intuition": "当前价值来自眼前的奖励，以及下一状态的价值。",
+          "formula": "V^\\pi(s)=\\mathbb E_{a\\sim\\pi,\\,(r,s')\\sim p}\\left[r+\\gamma V^\\pi(s')\\mid s\\right]",
+          "explanation": [
+            "回报递推 U_t=r_t+γU_{t+1} 取条件期望后得到 Bellman 期望方程。期望覆盖策略和环境的随机性。",
+            "已知模型时，可以枚举动作和转移来计算期望；只有交互样本时，可用实际观察到的一次 r_t、s_{t+1} 形成样本目标。",
+            "策略评估固定 π 来估值；控制还会利用估值改进 π。Bellman 最优方程里的 max 与固定策略下的平均不是同一件事。"
+          ],
+          "pitfall": "单次 r_t+γV(s_{t+1}) 是随机样本目标，不是对 Q^π 或 V^π 的逐样本精确等式。",
+          "noteRefs": [
+            "主题整合版 §2.1",
+            "课程顺序版 §6.1"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "monte-carlo",
+          "title": "Monte Carlo：等一局结束再评分",
+          "intuition": "把真正发生的后续奖励加起来，用一次完整经历修正预期。",
+          "formula": "V(s_t)\\leftarrow V(s_t)+\\alpha\\left[U_t-V(s_t)\\right]",
+          "explanation": [
+            "收集完整 episode，倒序计算每个时刻 U_t，再把相应状态的估值向 U_t 拉近。α 是学习率。",
+            "它不使用下一状态的价值估计，因此不 bootstrap。在固定策略、完整且未截断的轨迹等条件下，采样回报可无偏估计对应价值。",
+            "代价是等待终局，而且未来每一次随机转移都能影响回报，长回合中更新信号可能波动很大。"
+          ],
+          "pitfall": "“Monte Carlo 总是无偏、TD 总是有偏”太绝对；需说明目标、采样方式、截断和函数近似条件。这里比较的是常见目标估计的偏差方差倾向。",
+          "noteRefs": [
+            "主题整合版 §2.2、2.5",
+            "课程顺序版 §15.2–15.3"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "td-learning",
+          "title": "TD：用估计更新估计",
+          "intuition": "走完一步，就用新反馈重新校准自己对未来的判断。",
+          "formula": "y_t=r_t+\\gamma(1-d_t)V(s_{t+1}),\\quad \\delta_t=y_t-V(s_t),\\quad V(s_t)\\leftarrow V(s_t)+\\alpha\\delta_t",
+          "explanation": [
+            "d_t=1 表示这一步到达真正终止状态，否则为 0。δ>0 表示目标高于旧估值，应提高 V；δ<0 则降低。",
+            "网站统一使用 δ=target−estimate。你的部分课程笔记使用相反符号 estimate−target，并在更新中减去它，两种约定等价，不能混用。",
+            "Bootstrap 指目标中包含 V(s_{t+1}) 这样的模型估计。它允许提前更新，但下一状态的误差也可能传回来。神经网络 TD 通常把目标停止梯度，采用 semi-gradient 更新。"
+          ],
+          "pitfall": "外部时间限制触发的 truncation 不等于任务真正结束；通常仍要从最后观测 bootstrap。时间上限若本身属于任务终止定义，则需按相应 MDP 处理。",
+          "noteRefs": [
+            "主题整合版 §2.3–2.4",
+            "课程顺序版 §2.3、4.4"
+          ],
+          "sourceIds": [
+            "course",
+            "time-limit"
+          ],
+          "extension": false
+        },
+        {
+          "id": "n-step",
+          "title": "n-step：在一步与完整回报之间",
+          "intuition": "多看几步真实奖励，再让 Critic 接管剩下的未来。",
+          "formula": "y_t^{(n)}=\\sum_{k=0}^{n-1}\\gamma^k r_{t+k}+\\gamma^n V(s_{t+n})",
+          "explanation": [
+            "公式先假设这 n 步内没有终止。若先到终点，只累积到终点奖励，并移除后续 bootstrap 项。",
+            "n=1 就是一步 TD；走到真正终局则变成 Monte Carlo。n 越大，对较近未来估值的依赖越少，但包含更多随机奖励。",
+            "常见直觉是以更大 n 降低 bootstrap 误差、增加采样波动；真实偏差方差还取决于估值准确度、奖励相关性和任务，并非严格单调定律。"
+          ],
+          "pitfall": "使用旧策略数据直接拼多步回报可能产生 off-policy 偏差；不能把一步 Q-learning 的数据复用性质无条件搬到任意多步目标。",
+          "noteRefs": [
+            "主题整合版 §2.5、6.6",
+            "课程顺序版 §8、15.1"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "从估值到决策",
+      "subtitle": "Sarsa · Q-learning · DQN",
+      "level": "基础",
+      "summary": "下一步究竟按谁的策略行动？一个 TD 目标的差异，连接起 on-policy 与 off-policy。",
+      "experiment": "gridworld",
+      "sections": [
+        {
+          "id": "exploration",
+          "title": "探索与利用：ε-greedy",
+          "intuition": "只走已知好路，可能永远不知道另一条路更好。",
+          "formula": "\\pi_\\epsilon(a\\mid s)=\\frac{\\epsilon}{|\\mathcal A|}+(1-\\epsilon)\\mathbf 1[a=a^*(s)]",
+          "explanation": [
+            "上式假设贪心动作 a* 唯一；出现并列最大值时，应在贪心动作之间合理分配利用概率。ε 概率分支在全部动作中均匀抽样。",
+            "ε=0 纯利用，ε=1 完全随机。即使进入随机分支，也可能再次抽到贪心动作，所以贪心动作的总概率大于 1−ε。",
+            "学习曲线应注明训练探索策略和评估策略：训练回报低可能来自探索成本，不一定意味着最终贪心策略差。"
+          ],
+          "pitfall": "探索概率不是安全性保证；一次随机实验的曲线也不能证明某算法普遍更好。教学演示只说明机制。",
+          "noteRefs": [
+            "主题整合版 §3.1",
+            "课程顺序版 §7.1"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "sarsa",
+          "title": "Sarsa：学自己实际执行的策略",
+          "intuition": "如果明天还会探索，今天的估值就把这种行为也考虑进去。",
+          "formula": "y_t^{\\mathrm{Sarsa}}=r_t+\\gamma(1-d_t)Q(s_{t+1},a_{t+1})",
+          "explanation": [
+            "下一动作 a_{t+1} 从当前行为策略采样。因此标准 Sarsa 学习当前策略的价值，是 on-policy 方法。",
+            "用 Q(s_t,a_t)←Q(s_t,a_t)+α[y_t−Q(s_t,a_t)] 更新，再继续执行已选好的下一动作。到达终止状态时不需要再选下一动作。",
+            "悬崖行走中若持续使用 ε-greedy，靠悬崖的状态可能因探索误入悬崖而降低价值，Sarsa 因而可能偏向更远的路线。"
+          ],
+          "pitfall": "Sarsa 并不天然风险敏感或保证安全；“更保守”依赖环境、奖励、探索率和训练条件。",
+          "noteRefs": [
+            "主题整合版 §3.2–3.4",
+            "课程顺序版 §6、7.1"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "q-learning",
+          "title": "Q-learning：行为可以探索，目标朝向贪心",
+          "intuition": "用探索收集数据，却学习“后续按当前最优估计行动”的价值。",
+          "formula": "y_t^Q=r_t+\\gamma(1-d_t)\\max_aQ(s_{t+1},a)",
+          "explanation": [
+            "与 Sarsa 相比，只把目标里的下一动作价值换成 max。实际执行的下一动作仍可以来自 ε-greedy。",
+            "因此行为策略和目标策略可以不同，属于 off-policy。这里的“最优”指当前 Q 估计下的贪心动作，不表示网络已经知道真正最优解。",
+            "表格 Q-learning 的经典收敛结论需要充分访问与适当学习率等条件；加上神经网络后，不能直接沿用表格收敛保证。"
+          ],
+          "pitfall": "Off-policy 不等于 offline：前者描述行为策略与目标策略关系，后者描述是否只能使用预先固定的数据集。",
+          "noteRefs": [
+            "主题整合版 §3.3–3.4",
+            "课程顺序版 §7"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "deep-q",
+          "title": "DQN：把 Q 表换成神经网络",
+          "intuition": "状态太多放不进表格，就用共享参数预测不同状态的动作价值。",
+          "formula": "L(w)=\\mathbb E_{(s,a,r,s',d)\\sim D}\\left[\\tfrac12\\left(Q_w(s,a)-\\operatorname{stopgrad}\\left[r+\\gamma(1-d)\\max_{a'}Q_{w^-}(s',a')\\right]\\right)^2\\right]",
+          "explanation": [
+            "标准 DQN 输入状态，输出有限个动作的 Q 值；只用本次被执行动作对应的输出与 TD 目标计算误差。Q 值是数值评分，不需要 softmax，也不必总和为 1。",
+            "D 是经验回放池，w 是在线网络参数，w− 是目标网络参数。Replay 和 target network 已经是经典 DQN 的组成部分，下一模块把它们拆开讲清楚。",
+            "函数近似让相似状态共享经验，但也把误差耦合起来；一处更新可能影响许多状态。标准 DQN 更适合可枚举的离散动作。"
+          ],
+          "pitfall": "这里用平方损失表达核心机制；实际实现也常用 Huber loss、梯度裁剪等。公式不代表所有 DQN 实现的全部训练细节。",
+          "noteRefs": [
+            "主题整合版 §3.5、4",
+            "课程顺序版 §2.2–2.5、7.3"
+          ],
+          "sourceIds": [
+            "course",
+            "dqn-paper"
+          ],
+          "extension": false
+        }
+      ]
+    },
+    {
+      "id": "dqn",
+      "title": "让价值学习更稳定",
+      "subtitle": "Replay · Target · Double · Dueling",
+      "level": "进阶",
+      "summary": "把五种机制各自解决的问题分开：数据、采样、目标漂移、最大化偏差和网络表示。",
+      "experiment": "double-dqn",
+      "sections": [
+        {
+          "id": "replay",
+          "title": "Experience Replay：重新使用经历",
+          "intuition": "把连续经历存成经验池，再随机取小批量来学习。",
+          "formula": "D=\\{(s_i,a_i,r_i,s'_i,d_i)\\}_{i=1}^{N},\\qquad B\\sim\\operatorname{Uniform}(D)",
+          "explanation": [
+            "经验池保存转移、奖励及终止信息。每次训练从池中抽 mini-batch，而不是只看刚发生的一步。",
+            "随机取样减弱相邻样本的时间相关性，同一经验可复用多次；但有限经验池不意味着样本真正独立同分布，也不会自动保证训练稳定。",
+            "池容量、数据年龄和更新/采样比都会影响结果。标准 on-policy 策略梯度不能不加修正就无限复用任意旧策略经验。"
+          ],
+          "pitfall": "Replay 改变的是数据使用方式；它与 target network 的作用不同，前者处理样本相关与复用，后者缓解目标快速漂移。",
+          "noteRefs": [
+            "主题整合版 §4.1",
+            "课程顺序版 §9.1–9.3"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "prioritized-replay",
+          "title": "PER：优先复习当前学不好的样本",
+          "intuition": "TD 误差大的转移被抽中的概率更高，但需要处理非均匀采样带来的偏差。",
+          "formula": "P(i)=\\frac{(|\\delta_i|+\\varepsilon)^\\alpha}{\\sum_j(|\\delta_j|+\\varepsilon)^\\alpha},\\qquad w_i=\\left(NP(i)\\right)^{-\\beta}",
+          "explanation": [
+            "α 控制优先程度，α=0 退化为均匀采样；ε>0 让每条经验保留非零抽样机会。这里的 α 与学习率符号重名，但含义不同。",
+            "β 控制重要性校正强度。β=1 时对应完整重要性权重；实现常对权重归一化，并逐步提高 β。",
+            "TD 误差衡量当前预测不一致，不一定代表客观“价值”；纯随机噪声也可能产生很大误差，因此优先采样并非永远更好。"
+          ],
+          "pitfall": "不能只按误差采样而忽略权重，就宣称更新仍等价于均匀 replay。也不要把 PER 的优先级理解为奖励大小。",
+          "noteRefs": [
+            "主题整合版 §4.2",
+            "课程顺序版 §9.4"
+          ],
+          "sourceIds": [
+            "per"
+          ],
+          "extension": false
+        },
+        {
+          "id": "target-network",
+          "title": "Target Network：让学习目标慢一点变化",
+          "intuition": "正在学习的学生，暂时向一份较稳定的旧答案靠近。",
+          "formula": "y_t=r_t+\\gamma(1-d_t)\\max_aQ_{w^-}(s_{t+1},a),\\qquad w^-\\leftarrow\\tau w+(1-\\tau)w^-",
+          "explanation": [
+            "在线网络频繁更新，目标网络用较慢的参数生成 bootstrap 目标。也可每 C 次更新后硬复制 w−←w。",
+            "软更新中 τ 较小意味着目标网络变化较慢；另一些资料用 ρ 表示保留旧参数的比例，公式写作 ρw−+(1−ρ)w，注意不要混淆。",
+            "停止梯度表示这次优化只把预测 Q_w 拉向目标，不沿目标分支反向传播。这一点即使使用同一网络构造 TD 目标也需要留意。"
+          ],
+          "pitfall": "Target network 主要稳定目标，并不消除 max 带来的所有高估，也不提供普遍收敛保证。",
+          "noteRefs": [
+            "主题整合版 §4.3",
+            "课程顺序版 §10.1、10.3"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "double-dqn",
+          "title": "Double DQN：选择与评价分开",
+          "intuition": "同一组带噪估计既挑冠军又给冠军打分，容易把幸运噪声当成真实实力。",
+          "formula": "a^*=\\arg\\max_aQ_w(s',a),\\qquad y=r+\\gamma(1-d)Q_{w^-}(s',a^*)",
+          "explanation": [
+            "标准 DQN 在目标网络中做 max，即选动作与评动作使用同一估计。Double DQN 改为在线网络选动作，目标网络评价所选动作。",
+            "例如在线 Q=[5,4]、目标 Q=[2,6]：Double DQN 选第一个动作并取目标值 2；标准 DQN 在目标网络直接取 6。二者都还需乘 γ、加奖励。",
+            "当各估计含噪时，max 往往偏向高估的项。分离选择与评估能缓解这种偏差，但两网络仍相关，也可能出现低估。"
+          ],
+          "pitfall": "Double DQN 不等于把两个网络输出求平均，也不等于 TD3 的两个 Critic 取最小值。",
+          "noteRefs": [
+            "主题整合版 §4.4",
+            "课程顺序版 §10.2、10.4"
+          ],
+          "sourceIds": [
+            "double"
+          ],
+          "extension": false
+        },
+        {
+          "id": "dueling-dqn",
+          "title": "Dueling：状态底分与动作差异分别表示",
+          "intuition": "先判断处境整体好不好，再学各个动作相对有多大差别。",
+          "formula": "Q(s,a)=V(s)+A_{\\rm raw}(s,a)-\\frac1{|\\mathcal A|}\\sum_{a'}A_{\\rm raw}(s,a')",
+          "explanation": [
+            "共享特征之后分出一个标量 V 分支与一组动作优势分支，再通过聚合层得到 Q。减去均值固定了分解中的平移自由度。",
+            "当许多动作价值接近时，状态层面的信息可在动作间共享。它改变网络架构，不规定新的 replay 规则或动作选择策略。",
+            "这种均值中心化使 V 分支等于聚合 Q 在动作上的均匀平均；它不能无条件视为任意策略 π 的严格 V^π。"
+          ],
+          "pitfall": "Dueling 是一个网络中的两条输出分支；Double DQN 是动作选择与评价机制。两者可以组合。",
+          "noteRefs": [
+            "主题整合版 §4.5–4.6",
+            "课程顺序版 §11"
+          ],
+          "sourceIds": [
+            "dueling"
+          ],
+          "extension": false
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "直接学习如何行动",
+      "subtitle": "Policy Gradient · Baseline · Actor-Critic",
+      "level": "进阶",
+      "summary": "从提高好动作的概率出发，再用价值估计让学习信号更及时、更稳定。",
+      "experiment": "policy",
+      "sections": [
+        {
+          "id": "policy-gradient",
+          "title": "Policy Gradient：沿着概率的方向改进",
+          "intuition": "先产生动作，再根据后续结果调整它下次出现的概率。",
+          "formula": "\\nabla_\\theta J=\\mathbb E_\\pi\\left[\\sum_{t=0}^{T-1}\\gamma^t\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)\\,Q^\\pi(s_t,a_t)\\right]",
+          "explanation": [
+            "这里明确采用 J=E[Σ_t γ^t r_t]，因此逐轨迹表达含 γ^t。若把折扣吸收到状态访问分布中，可写成常见的期望简式。",
+            "log 概率梯度告诉我们如何增加这次动作的概率；价值或优势信号决定朝这个方向走多大步。最大化 J 用梯度上升，最小化负目标则用下降。",
+            "单样本 Q>0 时会推动所选动作概率上升；“价值较低就下降”只有使用合适 baseline/advantage 或考虑整体期望时才是恰当直觉。"
+          ],
+          "pitfall": "不能只写一个期望符号就忽略其采样分布。不同折扣目标、时间权重和状态分布对应不同公式约定。",
+          "noteRefs": [
+            "主题整合版 §5.1–5.2",
+            "课程顺序版 §3"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "reinforce",
+          "title": "REINFORCE：用完整经历教策略",
+          "intuition": "没有 Critic 时，用一次实际回报充当动作好坏的学习信号。",
+          "formula": "\\hat g=\\sum_t\\gamma^t\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)U_t,\\qquad\\theta\\leftarrow\\theta+\\eta\\hat g",
+          "explanation": [
+            "先由当前策略采样完整轨迹，再计算每个时刻的 reward-to-go U_t，最后更新策略。原始 REINFORCE 不要求价值网络。",
+            "它不 bootstrap，容易理解；但整段未来的随机性都进入梯度，常见问题是方差高、需要较多样本。",
+            "若换用 U_t−V_w(s_t)，就得到带状态 baseline 的 REINFORCE。V 网络拟合完整回报，但策略信号依然来自 Monte Carlo。"
+          ],
+          "pitfall": "出现了两个网络，不自动意味着使用了 TD 型 Actor-Critic；区分关键是策略更新信号如何构造、是否 bootstrap。",
+          "noteRefs": [
+            "主题整合版 §5.3、6.3",
+            "课程顺序版 §3.4–3.5、13"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "baseline",
+          "title": "Baseline：为好坏找一条参照线",
+          "intuition": "动作值得鼓励，不只因为拿到分数，而因为它比这个状态下的常态更好。",
+          "formula": "\\mathbb E_{a\\sim\\pi}\\!\\left[\\nabla_\\theta\\log\\pi(a\\mid s)b(s)\\right]=b(s)\\nabla_\\theta\\sum_a\\pi(a\\mid s)=0",
+          "explanation": [
+            "只要 baseline 不依赖本次动作，减去它不会改变条件期望下的 score-function 梯度。常用 b(s)=V(s)，于是 Q−V 就是优势。",
+            "例如同一状态平均能得 10 分：拿到 8 分虽然为正，也比正常水平差。使用 −2 的相对信号，比一律奖励正回报更有区分度。",
+            "合适的 baseline 可以降低方差，任意 baseline 则不保证降低。Actor loss 中通常将估计优势 detach，避免经 baseline 分支产生多余梯度；共享参数时价值损失另行处理。"
+          ],
+          "pitfall": "Baseline 不改变期望的推导有条件；动作相关的 baseline、错误梯度路径或某些有限批次估计方式不能直接套用这个结论。",
+          "noteRefs": [
+            "主题整合版 §5.4",
+            "课程顺序版 §12–13"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "actor-critic",
+          "title": "A2C：Actor 行动，Critic 给相对反馈",
+          "intuition": "Critic 用一步或短片段修正预期，Actor 据此调整动作概率。",
+          "formula": "\\hat A_t=r_t+\\gamma(1-d_t)V_w(s_{t+1})-V_w(s_t),\\qquad L_{\\rm actor}=-\\log\\pi_\\theta(a_t\\mid s_t)\\operatorname{stopgrad}(\\hat A_t)",
+          "explanation": [
+            "在这个一步示例中，TD error 同时作为 advantage 的样本估计。Critic 回归停止梯度的 TD 目标；Actor 增加正优势动作的概率、减少负优势动作的概率。 上式是单样本核心损失；若严格优化本页从初始状态定义的折扣目标，还需相应时间权重或折扣状态采样约定。",
+            "若 Critic 恰好是真实 V^π，则对下一转移取期望后，TD 残差等于 A^π(s,a)；实际使用近似 Critic 会带来估计误差。",
+            "A2C 通常以同步多环境 rollout 收集样本，并常用多步目标；这里的一步动画只是核心机制，不是唯一实现。课程早期的 Q-Critic 版本则直接用 q(s,a) 指导 Actor。"
+          ],
+          "pitfall": "训练 Actor 时把优势当学习信号；训练 Critic 时把目标当回归标签。不要让两个损失无意间通过彼此的目标分支一起求导。",
+          "noteRefs": [
+            "主题整合版 §6.1–6.6",
+            "课程顺序版 §4、14–15"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "gae",
+          "title": "拓展 · GAE：把多个时间尺度的优势混合",
+          "intuition": "与其只选一个 n，不如按衰减权重组合一连串 TD 残差。",
+          "formula": "\\hat A_t^{\\rm GAE(\\gamma,\\lambda)}=\\sum_{l=0}^{T-t-1}(\\gamma\\lambda)^l\\delta_{t+l}",
+          "explanation": [
+            "δ_t=r_t+γV(s_{t+1})−V(s_t)，终止处令未来价值为零。λ 控制更远残差的权重。",
+            "λ=0 只保留一步 TD；完整终止轨迹且 λ=1 时，望远镜求和得到 U_t−V(s_t)。采样片段被截断时，则需保留末状态 bootstrap。",
+            "GAE 为优势估计提供偏差方差调节旋钮，常配合 PPO/TRPO。它是估计器，不是独立规定如何收集数据和更新策略的完整算法。"
+          ],
+          "pitfall": "GAE 的 λ 不是折扣因子 γ；较小 λ 更依赖 Critic，是否更好取决于估值误差和样本噪声。",
+          "noteRefs": [
+            "主题整合版 §6.6 的延伸"
+          ],
+          "sourceIds": [
+            "gae"
+          ],
+          "extension": true
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "让策略稳步改进",
+      "subtitle": "Trust Region · TRPO · PPO",
+      "level": "进阶",
+      "summary": "学习信号说“往这里走”，信任域与裁剪机制帮助回答“这次走多远”。",
+      "experiment": "ppo",
+      "sections": [
+        {
+          "id": "policy-ratio",
+          "title": "新旧策略的概率比",
+          "intuition": "同一动作，在新策略下比旧策略更容易出现了吗？",
+          "formula": "\\rho_t(\\theta)=\\frac{\\pi_\\theta(a_t\\mid s_t)}{\\pi_{\\theta_{\\rm old}}(a_t\\mid s_t)},\\qquad L(\\theta)=\\mathbb E_{\\rm old}[\\rho_t(\\theta)\\hat A_t]",
+          "explanation": [
+            "ρ=1 表示该动作概率没变，ρ=1.2 表示概率变成旧值的 1.2 倍，不是增加 1.2 个百分点。网站用 ρ 表示概率比，避免与奖励 r_t 重名。",
+            "旧策略负责收集这一批样本。替代目标利用新旧概率比，估计改变动作概率带来的局部收益。",
+            "当新策略离旧策略很远，状态访问分布也会变化，这个基于旧数据的局部替代目标就可能不再可靠。"
+          ],
+          "pitfall": "一个动作概率比接近 1 不说明整个策略分布都接近；策略分布差异需要 KL 等更整体的指标。",
+          "noteRefs": [
+            "主题整合版 §7.1–7.3",
+            "课程顺序版 §16"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "trpo",
+          "title": "TRPO：在信任范围内优化",
+          "intuition": "尽量改善替代目标，同时限制新旧策略分布的平均变化。",
+          "formula": "\\max_\\theta\\mathbb E_{\\rm old}[\\rho_t\\hat A_t]\\quad\\text{s.t.}\\quad\\mathbb E_{s\\sim{\\rm old}}\\!\\left[D_{\\rm KL}(\\pi_{\\rm old}(\\cdot\\mid s)\\|\\pi_\\theta(\\cdot\\mid s))\\right]\\le\\delta_{\\rm KL}",
+          "explanation": [
+            "KL 衡量策略分布差异，不是参数向量的欧氏距离。相同参数步长，在不同区域可能引起很不同的策略变化。",
+            "实际 TRPO 常用局部近似、共轭梯度和线搜索实现约束更新；因此计算和实现都比普通一阶策略梯度更复杂。",
+            "理论推导、实践中的平均 KL 约束与有限样本估计有差别。理解其价值在于限制过猛更新，而非宣称每轮实际回报必然上涨。"
+          ],
+          "pitfall": "TRPO 的理论保证依赖假设；近似实现、估计误差和有限样本不能保证训练曲线严格单调。",
+          "noteRefs": [
+            "主题整合版 §7.2–7.4",
+            "课程顺序版 §16"
+          ],
+          "sourceIds": [
+            "trpo"
+          ],
+          "extension": false
+        },
+        {
+          "id": "ppo",
+          "title": "拓展 · PPO-Clip：取消过度变化的奖励",
+          "intuition": "动作概率朝有利方向变太多后，这条样本不再给额外收益。",
+          "formula": "L^{\\rm clip}=\\mathbb E_t\\left[\\min\\left(\\rho_t\\hat A_t,\\operatorname{clip}(\\rho_t,1-\\epsilon,1+\\epsilon)\\hat A_t\\right)\\right]",
+          "explanation": [
+            "优势为正时，提高动作概率有利；超过 1+ε 后该样本目标封顶。优势为负时，降低概率有利；低于 1−ε 后也不再给额外收益。",
+            "min 让不利方向的变化仍被惩罚。因此不要把整个目标理解为简单把 ρ 强制夹在一个区间。",
+            "PPO 通常在当前采集的一批 rollout 上做多轮小批量更新，再重新采样；它仍通常归为 on-policy 方法。"
+          ],
+          "pitfall": "PPO-Clip 不是硬 KL 约束，也不保证每个概率比始终落在区间内。实践可监控 KL 并提前停止更新。",
+          "noteRefs": [
+            "主题整合版 §7 的延伸"
+          ],
+          "sourceIds": [
+            "ppo",
+            "ppo-doc"
+          ],
+          "extension": true
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "title": "走向连续控制",
+      "subtitle": "DPG · DDPG · TD3 · SAC",
+      "level": "拓展",
+      "summary": "从有限按钮走向力矩、速度和角度：Actor 直接生成实数动作，Critic 提供优化信号。",
+      "experiment": "gaussian",
+      "sections": [
+        {
+          "id": "action-spaces",
+          "title": "为什么不能给每个连续动作打分",
+          "intuition": "一维还能离散成几个档位，很多维度一起离散就会组合爆炸。",
+          "formula": "|\\mathcal A_{\\rm grid}|=k^d",
+          "explanation": [
+            "每个关节有 k 个档位，d 个关节就有 k^d 个联合动作。例如 6 个关节、每维 10 档，会产生 100 万个动作组合。",
+            "Actor 可以直接输出一个 d 维向量，或输出该向量的概率分布，避免枚举每一种动作组合。",
+            "连续控制依旧要考虑动作上下界、单位、控制周期与观测信息。算法名称本身不能保证真实机器人动作平滑或安全。"
+          ],
+          "pitfall": "连续动作的 argmax 不是数学上不存在，而是一般难以直接枚举或高效求解。Actor 提供一种可学习的优化途径。",
+          "noteRefs": [
+            "主题整合版 §8.1",
+            "课程顺序版 §17"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "dpg-ddpg",
+          "title": "DPG 与 DDPG：让 Critic 告诉动作往哪调",
+          "intuition": "先求 Q 对动作的梯度，再沿 Actor 的计算图把它传回参数。",
+          "formula": "\\nabla_\\theta J\\approx\\mathbb E_{s\\sim D}\\!\\left[\\nabla_\\theta\\mu_\\theta(s)\\,\\nabla_aQ_w(s,a)\\big|_{a=\\mu_\\theta(s)}\\right]",
+          "explanation": [
+            "DPG 是确定性策略梯度的理论与方法基础。上式是 replay 状态分布下常见的近似 Actor 更新；严格定理中的状态访问分布需要与所定义目标匹配。",
+            "DDPG 将这个思路与深度网络、经验回放、目标 Actor 和目标 Critic 结合。Critic 目标是 r+γ(1−d)Q_{w−}(s′,μ_{θ−}(s′))。",
+            "采样时通常对 Actor 动作加探索噪声；更新 Actor 时则最大化 Critic 对当前确定动作的评分。目标网络缓慢软更新。"
+          ],
+          "pitfall": "不要把“目标双网络”说成 DPG 定理本身的必要条件；它们是 DDPG 等深度实现中的稳定化机制。",
+          "noteRefs": [
+            "主题整合版 §8.2–8.3",
+            "课程顺序版 §18"
+          ],
+          "sourceIds": [
+            "dpg",
+            "ddpg"
+          ],
+          "extension": false
+        },
+        {
+          "id": "gaussian-policy",
+          "title": "连续随机策略：输出一片可能性",
+          "intuition": "均值决定动作偏向哪里，标准差决定这片分布有多宽。",
+          "formula": "u=\\mu_\\theta(s)+\\sigma_\\theta(s)\\odot\\varepsilon,\\quad\\varepsilon\\sim\\mathcal N(0,I),\\quad a=\\tanh(u)",
+          "explanation": [
+            "对角高斯策略输出每维均值和标准差，常让网络预测 log σ，再通过指数得到正标准差。σ 控制采样分散程度。",
+            "有界动作可用 tanh 压到 [−1,1]，再缩放到环境范围。经过变换后的动作分布不再是原始高斯。",
+            "若训练目标涉及 log π(a|s)，必须使用变换后的正确密度，包括 Jacobian 修正；不能只把原高斯的 log probability 原样套给 tanh 后动作。"
+          ],
+          "pitfall": "这里的分布动画展示固定状态下的采样机制，不是一个已训练的机器人控制器。随机性也不等于探索必然充分。",
+          "noteRefs": [
+            "主题整合版 §8.4–8.5",
+            "课程顺序版 §19"
+          ],
+          "sourceIds": [
+            "course",
+            "sac-doc"
+          ],
+          "extension": false
+        },
+        {
+          "id": "td3",
+          "title": "拓展 · TD3：防止 Actor 利用 Critic 的错误峰值",
+          "intuition": "当评分曲面有虚假的尖峰，Actor 可能学会追逐误差。",
+          "formula": "y=r+\\gamma(1-d)\\min_{i=1,2}Q_{w_i^-}(s',\\tilde a'),\\qquad \\tilde a'=\\operatorname{clip}(\\mu_{\\theta^-}(s')+\\epsilon_{\\rm clipped})",
+          "explanation": [
+            "TD3 学两个 Critic，构造目标时取较小 Q 值，以缓解高估。目标动作加入受限噪声，并裁剪到合法动作范围。",
+            "它让 Actor 和目标网络比 Critic 更新得更慢，给 Critic 更多机会改善评分；这就是 delayed 的含义。",
+            "双 Q 最小值、延迟策略更新、目标策略平滑是三个不同部件。目标平滑噪声与环境采样时的探索噪声作用不同。"
+          ],
+          "pitfall": "取最小值可能引入低估，不能理解为得到了真实 Q 的严格下界；TD3 仍会受到近似误差影响。",
+          "noteRefs": [
+            "主题整合版 §8.2–8.3 的延伸"
+          ],
+          "sourceIds": [
+            "td3",
+            "td3-doc"
+          ],
+          "extension": true
+        },
+        {
+          "id": "sac",
+          "title": "拓展 · SAC：奖励高，也保留有用的随机性",
+          "intuition": "把策略熵纳入优化目标，避免过早只押注一种动作。",
+          "formula": "J(\\pi)=\\mathbb E_\\pi\\left[\\sum_t\\gamma^t\\left(r_t+\\alpha_{\\rm ent}\\mathcal H(\\pi(\\cdot\\mid s_t))\\right)\\right]",
+          "explanation": [
+            "SAC 将随机 Actor 与 off-policy replay 结合。α_ent 控制熵和回报的权衡，不能与学习率混为一谈。",
+            "常用变体使用双 Q 的较小值构造带熵目标：r+γ(1−d)[min_i Q_i^−(s′,a′)−α_ent log π(a′|s′)]，其中 a′ 从当前策略重新采样。",
+            "早期 SAC 还使用独立 V 网络，后续常用实现可省去它。SAC 与 TD3 的发展相近，不应画成必然的直接替代链。"
+          ],
+          "pitfall": "最大熵目标是奖励与熵的折中，不是要求动作永远尽量随机；标准差更大也不自动意味着任务表现更好。",
+          "noteRefs": [
+            "主题整合版 §8.4 的延伸"
+          ],
+          "sourceIds": [
+            "sac",
+            "sac-doc"
+          ],
+          "extension": true
+        }
+      ]
+    },
+    {
+      "id": "frontiers",
+      "title": "把方法组合起来",
+      "subtitle": "搜索 · AlphaGo · 多智能体",
+      "level": "综合",
+      "summary": "价值和策略可以与规划结合；多个学习者同时行动时，训练信息与执行信息也要分开考虑。",
+      "experiment": "ctde",
+      "sections": [
+        {
+          "id": "mcts",
+          "title": "MCTS：把计算花在有希望的分支",
+          "intuition": "不一次展开整棵树，而是反复选择、扩展、评估和回传。",
+          "formula": "\\operatorname{score}(s,a)=Q(s,a)+U(s,a)",
+          "explanation": [
+            "Selection 沿现有统计选择分支，Expansion 扩展节点，Evaluation 用模拟 rollout 或价值网络评估，Backup 更新经过路径上的访问次数和价值。",
+            "Q 偏向当前看起来好的动作，U 鼓励继续检查不确定或先验看好的动作。不同 MCTS 变体使用不同探索项，不能把 Q+U 当成完整算法。",
+            "搜索是在做决策时额外计算；价值或策略网络则提供快速判断。更高搜索预算通常带来更多信息，但其收益取决于模型、估值与任务。"
+          ],
+          "pitfall": "对抗游戏回传价值必须约定玩家视角，轮到对手时常需要翻转符号。MCTS 的树中统计 Q 也不应直接与训练中的 Q 网络混为一谈。",
+          "noteRefs": [
+            "主题整合版 §9.3",
+            "课程顺序版 §5.5"
+          ],
+          "sourceIds": [
+            "course",
+            "alphago"
+          ],
+          "extension": false
+        },
+        {
+          "id": "alphago-zero",
+          "title": "AlphaGo 与 AlphaGo Zero：学习和搜索形成闭环",
+          "intuition": "网络指导搜索，搜索给出训练目标，自我对弈再产生新数据。",
+          "formula": "L=(z-v_\\theta(s))^2-\\pi_{\\rm search}^{\\mathsf T}\\log p_\\theta(s)+c\\|\\theta\\|^2",
+          "explanation": [
+            "早期 AlphaGo 使用人类棋谱训练策略，再结合强化学习、价值网络和搜索；AlphaGo Zero 去掉人类棋谱监督，从自我对弈中学习。",
+            "在 Zero 的闭环中，网络输出先验 p 和价值 v，MCTS 访问统计形成搜索策略 π_search，自我对弈终局结果 z 监督价值分支。它使用统一策略价值网络，也不再依赖 rollout 评估。",
+            "若 z∈{−1,+1}，v 估计的是期望胜负，范围为 [−1,1]。忽略和棋时，胜率与它的关系为 P(win)=(v+1)/2。"
+          ],
+          "pitfall": "“没有人类棋谱”不等于没有先验：围棋规则、合法动作和可用于搜索的转移机制仍已知。这里是结构化决策的综合案例。",
+          "noteRefs": [
+            "主题整合版 §9",
+            "课程顺序版 §5"
+          ],
+          "sourceIds": [
+            "alphago",
+            "alphazero"
+          ],
+          "extension": false
+        },
+        {
+          "id": "marl",
+          "title": "MARL：其他智能体也在改变",
+          "intuition": "你以为环境变了，其实是与你互动的另一个学习者改了策略。",
+          "formula": "\\mathbf a=(a_1,\\ldots,a_n),\\qquad Q_i^\\pi(s,a_1,\\ldots,a_n)",
+          "explanation": [
+            "每个智能体 i 有观测 o_i、动作 a_i、奖励 r_i 和策略 π_i。合作可共享奖励，二人零和满足 r_1=−r_2，也存在混合关系。",
+            "联合环境动力学可以固定，但当其他策略持续更新时，单个智能体看到的有效转移分布会改变。这是常说的非平稳性。",
+            "局部观测还带来部分可观测性，联合动作数随智能体数量增长，团队奖励也让信用分配更难。这些困难并非只加一个更大网络就能消除。"
+          ],
+          "pitfall": "并不是所有多智能体问题都合作，也不是所有训练都必须共享奖励。先明确信息、目标和交互关系再选方法。",
+          "noteRefs": [
+            "主题整合版 §10.1–10.3",
+            "课程顺序版 §20"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        },
+        {
+          "id": "ctde",
+          "title": "CTDE：训练看全局，执行用本地",
+          "intuition": "训练时让评价者看到更多信息，部署时让每个行动者只依赖自己拿得到的信息。",
+          "formula": "Q_i(\\mathbf o,\\mathbf a)\\quad\\text{for training};\\qquad a_i\\sim\\pi_i(\\cdot\\mid o_i)\\quad\\text{for execution}",
+          "explanation": [
+            "完全去中心化可让每个智能体独立学习；完全中心化让决策器依赖联合信息；CTDE 介于两者之间，把训练信息与执行依赖分开。",
+            "以中心化 Critic 为例，训练时它读取联合观测和动作来指导局部 Actor。执行时可以移除 Critic，各 Actor 只依据本地观测输出动作。",
+            "MADDPG 是这类思想的代表。CTDE 是训练架构范式，也存在价值分解等其他实现，并非只有一种算法。"
+          ],
+          "pitfall": "CTDE 能利用额外训练信息，但不保证消除所有非平稳性；若 Actor 在训练时偷看执行时没有的信息，部署就会不匹配。",
+          "noteRefs": [
+            "主题整合版 §10.4",
+            "课程顺序版 §21.1–21.4"
+          ],
+          "sourceIds": [
+            "course",
+            "maddpg"
+          ],
+          "extension": false
+        },
+        {
+          "id": "sharing-evaluation",
+          "title": "参数共享与实验阅读",
+          "intuition": "共享的是一套规则，不是强迫所有智能体做相同动作。",
+          "formula": "a_i\\sim\\pi_\\theta(\\cdot\\mid o_i,\\mathrm{id}_i)",
+          "explanation": [
+            "同质智能体可以共享策略参数；由于局部观测不同，动作仍可不同。角色差异明显时，可加入身份或角色信息，或使用不同参数。",
+            "读 RL 结果时区分训练回报与独立评估，保留随机种子、环境步数、探索设置、任务数量和聚合方式。一次好看的曲线不等于稳健优势。",
+            "本网站互动实验使用小型教学环境或固定输入的公式演示，帮助建立机制直觉；它们不提供真实基准排名或训练性能结论。"
+          ],
+          "pitfall": "共享参数能提升数据复用，但角色不兼容时也会限制表达；多智能体评估还应说明对手或队友策略是否固定。",
+          "noteRefs": [
+            "主题整合版 §10.5、14–15",
+            "课程顺序版 §1.9、21.5"
+          ],
+          "sourceIds": [
+            "course"
+          ],
+          "extension": false
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q-return",
+      "moduleId": "foundations",
+      "question": "奖励依次为 1、1、5，γ=0.9，初始折扣回报是多少？",
+      "options": [
+        "5.95",
+        "7",
+        "6.3"
+      ],
+      "answer": 0,
+      "explanation": "U₀=1+0.9×1+0.9²×5=5.95。最后一个奖励被折扣两次。"
+    },
+    {
+      "id": "q-td",
+      "moduleId": "estimation",
+      "question": "r=2、γ=0.9、V(s′)=4、V(s)=3，且未终止，按网站约定 TD error 为多少？",
+      "options": [
+        "−2.6",
+        "5.6",
+        "2.6"
+      ],
+      "answer": 2,
+      "explanation": "target=2+0.9×4=5.6；δ=target−estimate=5.6−3=2.6，应提高 V(s)。"
+    },
+    {
+      "id": "q-terminal",
+      "moduleId": "estimation",
+      "question": "这一步到达任务真正的终止状态，TD 目标中的下一状态价值应如何处理？",
+      "options": [
+        "把奖励也清零",
+        "移除 bootstrap 项",
+        "继续加上 γV(s′)"
+      ],
+      "answer": 1,
+      "explanation": "真正终止后没有后续回报，因此目标仅为本步奖励。外部时间截断需单独判断，不能一概当作终止。"
+    },
+    {
+      "id": "q-sarsa",
+      "moduleId": "value",
+      "question": "Sarsa 和 Q-learning 最直接的区别在哪里？",
+      "options": [
+        "目标中使用采样下一动作，还是下一状态的最大 Q",
+        "Sarsa 没有奖励",
+        "Q-learning 必须用神经网络"
+      ],
+      "answer": 0,
+      "explanation": "Sarsa 使用行为策略采样的下一动作价值；Q-learning 使用贪心目标 max Q。两者都可用表格实现。"
+    },
+    {
+      "id": "q-double",
+      "moduleId": "dqn",
+      "question": "在线网络 Q=[5,4]，目标网络 Q=[2,6]，Double DQN 的下一状态估值取哪个数？",
+      "options": [
+        "6",
+        "5",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "在线网络选择第一个动作，再用目标网络评估该动作，所以取 2。标准 DQN 则在目标网络中直接取最大值 6。"
+    },
+    {
+      "id": "q-dueling",
+      "moduleId": "dqn",
+      "question": "Dueling 与 Double DQN 的关系是？",
+      "options": [
+        "都必须取两个 Critic 的最小值",
+        "分别改变网络表示和目标构造，可以组合",
+        "是同一种算法的两个名字"
+      ],
+      "answer": 1,
+      "explanation": "Dueling 是 V/A 两分支的表示结构；Double DQN 分离动作选择与评价。它们处理不同问题。"
+    },
+    {
+      "id": "q-baseline",
+      "moduleId": "policy",
+      "question": "不改变 score-function 策略梯度条件期望的 baseline，关键条件是什么？",
+      "options": [
+        "在给定状态下不依赖本次动作",
+        "必须恒为零",
+        "必须等于最大 Q"
+      ],
+      "answer": 0,
+      "explanation": "动作无关的 b(s) 可提出动作期望，余下是 ∇Σₐπ(a|s)=0。任意动作相关 baseline 不能直接用此结论。"
+    },
+    {
+      "id": "q-ppo",
+      "moduleId": "trust",
+      "question": "PPO-Clip 能严格保证所有概率比都留在 [1−ε,1+ε] 内吗？",
+      "options": [
+        "能，概率比越界就不可能更新",
+        "能，且回报必定每轮增加",
+        "不能，它裁剪目标中的激励而非施加硬约束"
+      ],
+      "answer": 2,
+      "explanation": "共享参数和多样本更新仍可能让概率比越界。实现常额外监测 KL，必要时提前停止。"
+    },
+    {
+      "id": "q-dpg",
+      "moduleId": "continuous",
+      "question": "确定性 Actor 如何获得动作改进方向？",
+      "options": [
+        "只比较当前奖励大小",
+        "通过 Q 对动作的梯度，再经 Actor 传回参数",
+        "枚举所有连续动作"
+      ],
+      "answer": 1,
+      "explanation": "链式法则给出 ∇θμ(s)·∇ₐQ(s,a)，让 Actor 沿 Critic 评分上升方向改变动作。"
+    },
+    {
+      "id": "q-ctde",
+      "moduleId": "frontiers",
+      "question": "中心化 Critic 型 CTDE 的执行阶段通常需要什么？",
+      "options": [
+        "各 Actor 所需的本地观测",
+        "必须实时访问训练时的全部联合动作",
+        "必须继续运行全局 Critic"
+      ],
+      "answer": 0,
+      "explanation": "训练 Critic 可以利用全局信息，但执行 Actor 应只依赖部署时能得到的信息。"
+    },
+    {
+      "id": "q-probability",
+      "moduleId": "foundations",
+      "question": "有 4 个动作、唯一贪心动作且 ε=0.2，ε-greedy 选中贪心动作的总概率是多少？",
+      "options": [
+        "0.8",
+        "0.2",
+        "0.85"
+      ],
+      "answer": 2,
+      "explanation": "利用分支给 0.8，随机分支仍有 0.2/4=0.05 机会抽到它，所以总概率为 0.85。"
+    },
+    {
+      "id": "q-gae",
+      "moduleId": "policy",
+      "question": "完整终止轨迹中，GAE 取 λ=1 时对应什么？",
+      "options": [
+        "总是零",
+        "U_t−V(s_t)",
+        "只有一步 TD error"
+      ],
+      "answer": 1,
+      "explanation": "所有 TD 残差按 γ 加权后，连续的 V 项相消，终止处未来价值为零，得到完整回报减 baseline。"
+    }
+  ],
+  "corrections": [
+    {
+      "topic": "符号约定",
+      "text": "沿用 r_t 表示执行 a_t 后的奖励；统一 δ=target−estimate；概率比用 ρ，避免与奖励 r 重名。"
+    },
+    {
+      "topic": "终止与截断",
+      "text": "所有一步 TD 目标都以真正终止标记 d 屏蔽 bootstrap。外部时间截断与终止分开处理。",
+      "sourceIds": [
+        "time-limit"
+      ]
+    },
+    {
+      "topic": "偏差与方差",
+      "text": "TD、MC、n-step 的偏差方差比较是常见倾向，取决于估值准确度与采样条件，不写成绝对排序。"
+    },
+    {
+      "topic": "算法边界",
+      "text": "标准 DQN 已包含 replay 和 target；DPG 是理论方法基础，DDPG 结合深度网络与回放、目标网络。",
+      "sourceIds": [
+        "dqn-paper",
+        "dpg",
+        "ddpg"
+      ]
+    },
+    {
+      "topic": "安全性",
+      "text": "Sarsa 在带持续探索的悬崖例子中可更保守，但不是安全保证。"
+    },
+    {
+      "topic": "价值与胜率",
+      "text": "终局标签为 ±1 时，AlphaGo 类价值预测是期望胜负，忽略和棋后胜率=(v+1)/2。",
+      "sourceIds": [
+        "alphago"
+      ]
+    },
+    {
+      "topic": "PPO 裁剪",
+      "text": "PPO clipping 移除过度变化的收益，不是对所有概率比或 KL 施加严格硬约束。",
+      "sourceIds": [
+        "ppo-doc"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "name": "Sarsa",
+      "family": "价值方法",
+      "policy": "On-policy",
+      "action": "离散",
+      "signal": "采样下一动作的 Q",
+      "moduleId": "value"
+    },
+    {
+      "name": "Q-learning",
+      "family": "价值方法",
+      "policy": "Off-policy",
+      "action": "离散",
+      "signal": "下一状态 max Q",
+      "moduleId": "value"
+    },
+    {
+      "name": "DQN",
+      "family": "价值方法",
+      "policy": "Off-policy",
+      "action": "离散",
+      "signal": "带目标网络的 Q-learning",
+      "moduleId": "value"
+    },
+    {
+      "name": "REINFORCE",
+      "family": "策略方法",
+      "policy": "On-policy",
+      "action": "离散 / 连续",
+      "signal": "完整回报（可减 baseline）",
+      "moduleId": "policy"
+    },
+    {
+      "name": "A2C",
+      "family": "Actor-Critic",
+      "policy": "On-policy",
+      "action": "离散 / 连续",
+      "signal": "一步或多步优势估计",
+      "moduleId": "policy"
+    },
+    {
+      "name": "TRPO",
+      "family": "策略优化",
+      "policy": "通常 On-policy",
+      "action": "离散 / 连续",
+      "signal": "概率比替代目标 + KL 约束",
+      "moduleId": "trust"
+    },
+    {
+      "name": "PPO",
+      "family": "策略优化",
+      "policy": "通常 On-policy",
+      "action": "离散 / 连续",
+      "signal": "裁剪替代目标",
+      "moduleId": "trust",
+      "extension": true
+    },
+    {
+      "name": "DDPG",
+      "family": "Actor-Critic",
+      "policy": "Off-policy",
+      "action": "连续",
+      "signal": "确定性策略梯度",
+      "moduleId": "continuous"
+    },
+    {
+      "name": "TD3",
+      "family": "Actor-Critic",
+      "policy": "Off-policy",
+      "action": "连续",
+      "signal": "双 Q + 延迟更新 + 目标平滑",
+      "moduleId": "continuous",
+      "extension": true
+    },
+    {
+      "name": "SAC",
+      "family": "Actor-Critic",
+      "policy": "Off-policy",
+      "action": "本页为连续版本",
+      "signal": "熵正则随机策略目标",
+      "moduleId": "continuous",
+      "extension": true
+    }
+  ]
+}

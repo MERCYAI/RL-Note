@@ -1,0 +1,69 @@
+.policy-lab { min-width: 0; font-size: 1rem; }
+.policy-lab .lab-panel { display: grid; gap: 1.3rem; }
+.policy-lab .policy-intro p { color: var(--muted, #7a778a); margin: .7rem 0 0; font-size: 1rem; line-height: 1.8; }
+.policy-lab .button, .policy-lab .pill { font-size: .875rem; }
+.policy-lab .policy-action-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.policy-lab .policy-action-card { border: 1px solid var(--line, #e8e5ef); border-radius: 14px; padding: 1.1rem; background: #fff; }
+.policy-lab h4 { margin: 0 0 .8rem; font-size: 1rem; }
+.policy-lab .policy-action-card .control { margin-top: 1rem; }
+.policy-lab .probability-track { width: 100%; height: 10px; background: var(--soft, #f4f1fa); border-radius: 8px; overflow: hidden; }
+.policy-lab .probability-track > div { height: 100%; background: var(--accent, #7554d8); border-radius: 8px; transition: width .3s ease; }
+.policy-lab .policy-prob { font-size: .95rem; color: var(--accent, #7554d8); font-variant-numeric: tabular-nums; margin: .5rem 0; }
+.policy-lab .control { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.policy-lab .control > span { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; }
+.policy-lab .control output { color: var(--accent, #7554d8); font-variant-numeric: tabular-nums; font-weight: 600; }
+.policy-lab input[type="range"] { width: 100%; accent-color: var(--accent, #7554d8); min-height: 26px; margin: 0; cursor: pointer; }
+.policy-lab .lab-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1.2rem; }
+.policy-lab .policy-three-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.policy-lab .policy-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.policy-lab .lab-controls .policy-buttons { grid-column: 1 / -1; }
+.policy-lab .policy-formula { padding: 1rem 1.2rem; border: 1px solid var(--line, #e8e5ef); border-radius: 10px; background: var(--soft, #f4f1fa); font-family: Cambria, Georgia, 'Times New Roman', serif; font-size: 1.1rem; line-height: 1.6; overflow-x: auto; }
+.policy-lab .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.policy-lab .metric { display: flex; flex-direction: column; gap: .4rem; padding: 1rem; min-width: 0; border: 1px solid var(--line, #e8e5ef); border-radius: 12px; }
+.policy-lab .metric > span { font-size: .875rem; color: var(--muted, #7a778a); }
+.policy-lab .metric > strong { font-size: 1.45rem; color: var(--ink, #29263d); font-variant-numeric: tabular-nums; }
+.policy-lab .metric > small { font-size: .875rem; line-height: 1.5; color: var(--muted, #7a778a); }
+.policy-lab .policy-gradient-table { overflow-x: auto; }
+.policy-lab table { border-collapse: collapse; width: 100%; font-size: .9375rem; text-align: left; font-variant-numeric: tabular-nums; }
+.policy-lab caption { text-align: left; font-weight: 600; padding-bottom: .6rem; }
+.policy-lab th, .policy-lab td { padding: .8rem; border-bottom: 1px solid var(--line, #e8e5ef); white-space: nowrap; }
+.policy-lab th { font-weight: 500; color: var(--muted, #7a778a); }
+.policy-lab .policy-live { color: var(--green, #318b77); line-height: 1.7; font-size: 1rem; margin: 0; }
+.policy-lab .lab-note { padding: 1rem 1.2rem; border-radius: 12px; background: var(--soft, #f4f1fa); color: var(--muted, #7a778a); line-height: 1.85; font-size: 1rem; }
+.policy-lab .lab-note strong { color: var(--ink, #29263d); }
+.policy-lab .lab-canvas { width: 100%; overflow: hidden; }
+.policy-lab .policy-plot { width: 100%; height: auto; display: block; min-height: 170px; }
+.policy-lab .plot-grid { stroke: var(--line, #e8e5ef); stroke-width: 1; }
+.policy-lab .plot-axis { stroke: #a5a0b5; stroke-width: 1; }
+.policy-lab .plot-label { font-family: inherit; font-size: 14px; fill: var(--muted, #7a778a); }
+.policy-lab .plot-main { stroke: var(--accent, #7554d8); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.policy-lab .plot-unclipped { stroke: #a7a1b7; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.policy-lab .plot-guide { stroke: var(--accent, #7554d8); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .6; }
+.policy-lab .plot-point { fill: var(--accent, #7554d8); stroke: #fff; stroke-width: 2.5; }
+.policy-lab .sample-point { fill: var(--green, #318b77); opacity: .85; }
+.policy-lab .policy-legend { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; color: var(--muted, #7a778a); font-size: .875rem; }
+.policy-lab .policy-legend > span { display: inline-flex; gap: .45rem; align-items: center; }
+.policy-lab .policy-legend i { display: inline-block; width: 20px; height: 0; border-top: 3px solid var(--accent, #7554d8); }
+.policy-lab .policy-legend .legend-dashed { border-top: 2px dashed #a7a1b7; }
+.policy-lab .policy-legend .legend-band { height: 12px; border: 0; background: #eee7fb; }
+.policy-lab .policy-legend .legend-dot { width: 8px; height: 8px; border: 0; border-radius: 100%; background: var(--green, #318b77); }
+.policy-lab .policy-checkbox { grid-column: 1 / -1; display: flex; gap: .6rem; align-items: center; font-size: .9375rem; cursor: pointer; }
+.policy-lab .policy-checkbox input { accent-color: var(--accent, #7554d8); width: 18px; height: 18px; }
+.policy-lab .sample-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+.policy-lab .sample-chip { padding: .75rem .35rem; text-align: center; border-radius: 8px; background: var(--soft, #f4f1fa); color: var(--accent, #7554d8); font-size: .9375rem; font-variant-numeric: tabular-nums; animation: sample-appear .3s both; animation-delay: var(--sample-delay, 0ms); }
+@keyframes sample-appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .policy-lab .policy-action-controls { grid-template-columns: 1fr; }
+  .policy-lab .policy-action-card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .policy-lab .policy-action-card h4, .policy-lab .probability-track, .policy-lab .policy-prob { grid-column: 1 / -1; }
+  .policy-lab .lab-controls, .policy-lab .policy-three-controls { grid-template-columns: 1fr; }
+  .policy-lab .metric-grid { grid-template-columns: 1fr; }
+  .policy-lab .metric { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .policy-lab .metric > small { grid-column: 1 / -1; }
+  .policy-lab .sample-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .policy-lab .policy-legend { justify-content: flex-start; gap: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .policy-lab .probability-track > div { transition: none; }
+  .policy-lab .sample-chip { animation: none; }
+}

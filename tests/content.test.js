@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+import {coreLabs} from '../js/labs-core.js';
+import {policyLabs} from '../js/labs-policy.js';
+const content=JSON.parse(await readFile(new URL('../data/content.json',import.meta.url),'utf8'));
+test('learning modules, section anchors, source references and quizzes resolve',()=>{
+  const modules=new Set(content.modules.map(m=>m.id)),sources=new Set(content.sources.map(s=>s.id));
+  assert.equal(modules.size,content.modules.length);
+  const sections=new Set();
+  for(const m of content.modules){assert.ok(m.sections.length>0);for(const s of m.sections){assert.ok(!sections.has(s.id));sections.add(s.id);for(const id of s.sourceIds)assert.ok(sources.has(id),`Unknown source ${id}`)}}
+  for(const q of content.quizzes){assert.ok(modules.has(q.moduleId));assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length)}
+  for(const l of [...coreLabs,...policyLabs])assert.ok(modules.has(l.moduleId),`Unknown lab module ${l.moduleId}`);
+  for(const s of content.sources)assert.ok(['https:','http:'].includes(new URL(s.url).protocol));
+});
+test('both original note files and vendored rendering dependencies are available',async()=>{
+  for(const file of ['notes/course-notes.md','notes/topic-notes.md','assets/vendor/marked.esm.js','assets/vendor/katex/katex.min.js','assets/vendor/katex/katex.min.css'])await access(new URL('../'+file,import.meta.url));
+});
