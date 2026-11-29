@@ -14,8 +14,8 @@ test('learning modules, section anchors, source references and quizzes resolve',
   for(const l of [...coreLabs,...policyLabs])assert.ok(modules.has(l.moduleId),`Unknown lab module ${l.moduleId}`);
   for(const s of content.sources)assert.ok(['https:','http:'].includes(new URL(s.url).protocol));
 });
-test('both original note files and vendored rendering dependencies are available',async()=>{
-  for(const file of ['notes/course-notes.md','notes/topic-notes.md','assets/vendor/marked.esm.js','assets/vendor/katex/katex.min.js','assets/vendor/katex/katex.min.css'])await access(new URL('../'+file,import.meta.url));
+test('vendored formula rendering dependencies are available',async()=>{
+  for(const file of ['assets/vendor/katex/katex.min.js','assets/vendor/katex/katex.min.css'])await access(new URL('../'+file,import.meta.url));
 });
 test('display equations and inline teaching formulas parse with the bundled KaTeX',async()=>{
   const context={};

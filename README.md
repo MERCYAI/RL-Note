@@ -4,7 +4,7 @@
 
 **在线阅读：[mercyai.github.io/RL-Note](https://mercyai.github.io/RL-Note/)**
 
-8 个学习模块，35 个知识点，7 个可操作的教学实验，12 道自测题。包含知识地图、算法对比、全文知识点搜索和浏览器本地阅读进度。两份原始笔记保留在 `notes/`，支持在线阅读与下载。
+8 个学习模块，35 个知识点，7 个可操作的教学实验，12 道自测题。包含知识地图、算法对比、全文知识点搜索和浏览器本地阅读进度。
 
 ## 学习路径
 
@@ -39,9 +39,8 @@ node --test tests/*.test.js
 - `js/app.js`、`css/style.css`：导航、阅读界面、搜索与样式。
 - `js/labs-core.js`、`js/rl-math.js`：价值估计与 DQN 实验。
 - `js/labs-policy.js`、`css/labs-policy.css`：策略梯度、PPO 和连续动作实验。
-- `notes/`：原始 Markdown 笔记，保持原文。
 
-Markdown 和公式渲染库已本地保存，阅读时不依赖第三方 CDN。进度和自测答案仅写入当前浏览器的 localStorage，不设账号或后台。
+公式渲染库已本地保存，阅读时不依赖第三方 CDN。进度和自测答案仅写入当前浏览器的 localStorage，不设账号或后台。
 
 ## 发布
 
@@ -49,6 +48,6 @@ GitHub Pages 使用 GitHub Actions。推送到 `main` 后，工作流先验证�
 
 ## 来源与许可
 
-课程：[王树森 Deep Reinforcement Learning](https://github.com/wangshusen/DRL)。本网站是个人学习笔记的独立整理，不是课程官方站点。原始笔记的符号和表述保持不变，网站正文另行说明了必要条件与符号约定。
+课程：[王树森 Deep Reinforcement Learning](https://github.com/wangshusen/DRL)。本网站是个人学习笔记的独立整理，不是课程官方站点。网站正文说明了必要条件与符号约定。
 
-第三方库使用其原始许可证：KaTeX 0.16.22（MIT）、Marked（MIT）；许可证保留在 `assets/vendor/`。本仓库未另行授予课程资料或第三方论文的版权许可。
+第三方库使用其原始许可证：KaTeX 0.16.22（MIT）；许可证保留在 `assets/vendor/`。本仓库未另行授予课程资料或第三方论文的版权许可。
